@@ -1,0 +1,106 @@
+# DIM Tables (Structure Description)
+
+## dim_clients
+
+Source: formed in ETL from Kommo API (contacts within deals)
+Type: SCD Type 1 (overwrite of the last client state)
+
+| column_name      | type      | description                        |
+| ---------------- | --------- | ---------------------------------- |
+| client_id        | INT64     | Unique Client ID (from CRM)        |
+| name             | STRING    | Client Name                        |
+| created_at       | TIMESTAMP | Date of client's first appearance  |
+| updated_at       | TIMESTAMP | Date of last client update         |
+| citizenship      | STRING    | Citizenship                        |
+| residence_permit | STRING    | Residence permit availability      |
+| english_level    | STRING    | English level                      |
+| german_level     | STRING    | German level                       |
+| profession       | STRING    | Profession                         |
+| education        | STRING    | Education                          |
+
+Notes:
+
+* aggregated from multiple deals
+* last known values are taken
+* SCD Type 1 is used (no history of changes)
+
+---
+
+## dim_users
+
+Source: Kommo API (users)
+
+| column_name | type   | description                  |
+| ----------- | ------ | ---------------------------- |
+| user_id     | INT64  | User ID                      |
+| user_name   | STRING | User name (manager)          |
+
+---
+
+## dim_pipelines
+
+Source: Kommo API (pipelines)
+
+| column_name   | type   | description      |
+| ------------- | ------ | ---------------- |
+| pipeline_id   | INT64  | Pipeline ID      |
+| pipeline_name | STRING | Pipeline Name    |
+| sort          | INT64  | Pipeline order   |
+
+---
+
+## dim_statuses
+
+Source: Kommo API (statuses within pipelines)
+
+| column_name   | type   | description                  |
+| ------------- | ------ | ---------------------------- |
+| status_id     | INT64  | Stage ID                     |
+| status_name   | STRING | Stage Name                   |
+| pipeline_id   | INT64  | Pipeline ID                  |
+| pipeline_name | STRING | Pipeline Name                |
+| sort          | INT64  | Stage order                  |
+| is_final      | BOOL   | Indicates if stage is final  |
+
+---
+
+## dim_loss_reasons
+
+Source: Kommo API (loss reasons)
+
+| column_name      | type   | description       |
+| ---------------- | ------ | ----------------- |
+| loss_reason_id   | INT64  | Loss reason ID    |
+| loss_reason_name | STRING | Loss reason name  |
+| sort             | INT64  | Order             |
+
+---
+
+# Additional Table (not DIM, but important)
+
+## stage_history
+
+Type: behavioral table (stage history)
+
+| column_name          | type      | description                               |
+| -------------------- | --------- | ----------------------------------------- |
+| event_id             | STRING    | Event ID                                  |
+| deal_id              | INT64     | Deal ID                                   |
+| created_at           | TIMESTAMP | Event time                                |
+| created_by           | INT64     | Changed by                                |
+| pipeline_before_id   | INT64     | Pipeline before                           |
+| pipeline_after_id    | INT64     | Pipeline after                            |
+| stage_before_id      | INT64     | Stage before                              |
+| stage_after_id       | INT64     | Stage after                               |
+| pipeline_before_name | STRING    | Pipeline before name                      |
+| pipeline_after_name  | STRING    | Pipeline after name                       |
+| stage_before_name    | STRING    | Stage before name                         |
+| stage_after_name     | STRING    | Stage after name                          |
+| synthetic            | BOOL      | Synthetic event (added by logic)          |
+
+Notes:
+
+* includes restored (synthetic) stages
+* used for funnel analysis and time spent on stages
+
+---
