@@ -1,4 +1,4 @@
-# Emigro BI Analytics
+# BI Analytics
 
 Production-grade BI & Data Engineering project focused on building a full analytical platform — from raw CRM data ingestion to executive dashboards.
 
