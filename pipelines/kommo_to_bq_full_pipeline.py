@@ -17,7 +17,9 @@ PROJECT_ID = os.getenv("GOOGLE_CLOUD_PROJECT")
 if not PROJECT_ID:
     raise ValueError("GOOGLE_CLOUD_PROJECT is not set")
 DATASET_ID = "kommo_data"
-DOMAIN = "intermigro.kommo.com"
+DOMAIN = os.getenv("KOMMO_DOMAIN")
+if not DOMAIN:
+    raise ValueError("KOMMO_DOMAIN is not set")
 ACCESS_TOKEN = os.getenv("KOMMO_ACCESS_TOKEN")
 BASE_URL = f"https://{DOMAIN}/api/v4"
  

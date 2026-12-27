@@ -103,6 +103,7 @@ Copy `.env.example` to `.env` and fill in:
 
 ```
 GOOGLE_CLOUD_PROJECT=your_project_id
+KOMMO_DOMAIN=your_company.kommo.com
 KOMMO_ACCESS_TOKEN=your_token
 ```
 
@@ -135,18 +136,26 @@ python payments_pipeline.py
 ## Environment Variables
 
 * `GOOGLE_CLOUD_PROJECT` — Google Cloud project ID
+* `KOMMO_DOMAIN` — Kommo CRM account address, e.g. `your_company.kommo.com`
 * `KOMMO_ACCESS_TOKEN` — API token for Kommo CRM
 
 ---
 
 ## Dashboards Preview
 
-(Screenshots will be added in `assets/dashboards/`)
+Absolute numbers, amounts and lead sources are hidden for confidentiality.
 
-* Marketing Quality & Lead Generation
-* Sales Funnel & Conversions
-* Cash Flow & Cohort Revenue
-* Sales Performance Metrics
+### Sales Funnel & Conversions
+
+![Sales funnel, lead qualification and loss reasons](assets/dashboards/sales_funnel.png)
+
+### Cohort Conversion by Month
+
+![Cumulative cohort conversion and cohort size by month](assets/dashboards/cohort_conversion.png)
+
+### Lead Quality by Source
+
+![Lead quality by source](assets/dashboards/lead_quality.png)
 
 ---
 
